@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Programming | EmbeddedMaster</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0b0f19;
+      color:white;
+      line-height:1.7;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#111827;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#00d4ff;
+    }
+
+    .logo span{
+      color:white;
+    }
+
+    .home-btn{
+      text-decoration:none;
+      color:#00d4ff;
+      border:2px solid #00d4ff;
+      padding:10px 18px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .home-btn:hover{
+      background:#00d4ff;
+      color:black;
+    }
+
+    .hero{
+      padding:90px 8%;
+      text-align:center;
+      background:linear-gradient(to right,#0b0f19,#111827);
+    }
+
+    .hero h1{
+      font-size:60px;
+      color:#00d4ff;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:900px;
+      margin:auto;
+      color:#d1d5db;
+      font-size:18px;
+    }
+
+    section{
+      padding:70px 8%;
+    }
+
+    .section-title{
+      margin-bottom:40px;
+    }
+
+    .section-title h2{
+      color:#00d4ff;
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    .topics{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:30px;
+    }
+
+    .topic-card{
+      background:#131c2f;
+      border-radius:20px;
+      padding:30px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    .topic-card:hover{
+      transform:translateY(-8px);
+      border-color:#00d4ff;
+    }
+
+    .topic-card h3{
+      color:#00d4ff;
+      margin-bottom:15px;
+      font-size:30px;
+    }
+
+    .topic-card p{
+      color:#d1d5db;
+      margin-bottom:20px;
+    }
+
+    .material-box{
+      background:#0f172a;
+      padding:18px;
+      border-radius:12px;
+      margin-top:20px;
+      border-left:4px solid #00d4ff;
+    }
+
+    .material-box h4{
+      margin-bottom:10px;
+      color:#00d4ff;
+    }
+
+    .problem-box{
+      background:#111827;
+      padding:18px;
+      border-radius:12px;
+      margin-top:20px;
+      border-left:4px solid #00ff99;
+    }
+
+    .problem-box h4{
+      color:#00ff99;
+      margin-bottom:10px;
+    }
+
+    pre{
+      background:#020617;
+      color:#00ff99;
+      padding:18px;
+      border-radius:12px;
+      overflow-x:auto;
+      margin-top:20px;
+      font-size:15px;
+    }
+
+    .download-btn{
+      display:inline-block;
+      margin-top:20px;
+      background:#00d4ff;
+      color:black;
+      text-decoration:none;
+      padding:12px 20px;
+      border-radius:10px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .download-btn:hover{
+      background:white;
+    }
+
+    .roadmap{
+      background:#131c2f;
+      padding:40px;
+      border-radius:20px;
+    }
+
+    .roadmap ul{
+      margin-top:20px;
+      padding-left:20px;
+    }
+
+    .roadmap li{
+      margin-bottom:15px;
+      color:#d1d5db;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#d1d5db;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+
+  <div class="logo">
+    Embedded<span>Master</span>
+  </div>
+
+  <a href="index.html" class="home-btn">
+    ← Back Home
+  </a>
+
+</header>
+
+<section class="hero">
+
+  <h1>C Programming</h1>
+
+  <p>
+    Complete C programming learning page for embedded systems,
+    interview preparation, coding practice, and firmware development.
+    Add your own notes, PDFs, interview questions, and coding problems.
+  </p>
+
+</section>
+
+<section>
+
+  <div class="section-title">
+    <h2>C Programming Topics</h2>
+    <p>Every topic contains explanation, code examples, and practice problems</p>
+  </div>
+
+  <div class="topics">
+
+    <div class="topic-card">
+      <h3>Basics of C</h3>
+      <p>Introduction to C language, syntax, compilation process, keywords, and program structure.</p>
+
+      <pre>
+#include<stdio.h>
+
+int main()
+{
+   printf("Hello World");
+}
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>History of C</li>
+          <li>Compiler and Execution</li>
+          <li>Keywords</li>
+          <li>Syntax Rules</li>
+        </ul>
+
+        <a href="pdfs/1st_c_programming.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Variables and Data Types</h3>
+      <p>Learn integer, float, char, double, memory size, and variable declarations.</p>
+
+      <pre>
+int a = 10;
+float b = 2.5;
+char c = 'A';
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Data Types</li>
+          <li>Variable Declaration</li>
+          <li>Format Specifiers</li>
+          <li>Type Conversion</li>
+        </ul>
+
+        <a href="pdfs/2nd.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Operators</h3>
+      <p>Arithmetic, relational, logical, assignment, increment/decrement, and special operators.</p>
+
+      <pre>
+int c = a + b;
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Arithmetic Operators</li>
+          <li>Relational Operators</li>
+          <li>Logical Operators</li>
+          <li>Operator Precedence</li>
+        </ul>
+
+        <a href="pdfs/3rd.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Conditional Statements</h3>
+      <p>if, if-else, nested if, switch case, and decision-making statements.</p>
+
+      <pre>
+if(a > b)
+{
+   printf("A is Greater");
+}
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>if Statement</li>
+          <li>if-else</li>
+          <li>Nested if</li>
+          <li>Switch Case</li>
+        </ul>
+
+        <a href="pdfs/4th.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Loops</h3>
+      <p>for, while, do-while loops and iteration concepts.</p>
+
+      <pre>
+for(int i=0;i<5;i++)
+{
+   printf("%d", i);
+}
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>for Loop</li>
+          <li>while Loop</li>
+          <li>do while Loop</li>
+          <li>Nested Loops</li>
+        </ul>
+
+        <a href="pdfs/5th.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Functions</h3>
+      <p>Function declaration, definition, recursion, and parameter passing.</p>
+
+      <pre>
+int add(int a,int b)
+{
+   return a+b;
+}
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Function Basics</li>
+          <li>Recursion</li>
+          <li>Call by Value</li>
+          <li>Call by Reference</li>
+        </ul>
+
+        <a href="pdfs/7th.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Arrays and Strings</h3>
+      <p>Arrays, strings, multidimensional arrays, and string handling functions.</p>
+
+      <pre>
+char str[] = "Embedded";
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>1D Arrays</li>
+          <li>2D Arrays</li>
+          <li>Strings</li>
+          <li>String Functions</li>
+        </ul>
+
+        <a href="pdfs/arrays_strings.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Pointers</h3>
+      <p>Memory addresses, pointer arithmetic, and embedded memory access.</p>
+
+      <pre>
+int *p = &x;
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Pointer Basics</li>
+          <li>Double Pointers</li>
+          <li>Pointer Arithmetic</li>
+          <li>Pointers with Arrays</li>
+        </ul>
+
+        <a href="pdfs/6th.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Structures and Unions</h3>
+      <p>Grouping data using structures and unions for embedded applications.</p>
+
+      <pre>
+struct Student
+{
+   int id;
+};
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Structures</li>
+          <li>Nested Structures</li>
+          <li>Unions</li>
+          <li>Typedef</li>
+        </ul>
+
+        <a href="pdfs/structures.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Bitwise Operators</h3>
+      <p>Used for register programming and embedded hardware control.</p>
+
+      <pre>
+a = a | (1 << 3);
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>AND Operator</li>
+          <li>OR Operator</li>
+          <li>XOR Operator</li>
+          <li>Bit Masking</li>
+        </ul>
+
+        <a href="pdfs/bitwise.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Dynamic Memory Allocation</h3>
+      <p>malloc(), calloc(), realloc(), and free() memory management concepts.</p>
+
+      <pre>
+int *ptr;
+ptr = (int*)malloc(sizeof(int));
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>malloc()</li>
+          <li>calloc()</li>
+          <li>realloc()</li>
+          <li>free()</li>
+        </ul>
+
+        <a href="pdfs/dma.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>File Handling</h3>
+      <p>Read and write data using files in C programming.</p>
+
+      <pre>
+FILE *fp;
+fp = fopen("test.txt","w");
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>fopen()</li>
+          <li>fprintf()</li>
+          <li>fscanf()</li>
+          <li>fclose()</li>
+        </ul>
+
+        <a href="pdfs/filehandling.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Embedded C Concepts</h3>
+      <p>Embedded-specific C programming concepts used in firmware development.</p>
+
+      <pre>
+#define PORTA (*(volatile int*)0x4000)
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>Volatile Keyword</li>
+          <li>Memory Mapping</li>
+          <li>Register Programming</li>
+          <li>Interrupt Basics</li>
+        </ul>
+
+        <a href="pdfs/embeddedc.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <h3>Interview Preparation</h3>
+      <p>Placement preparation questions and embedded C interview concepts.</p>
+
+      <pre>
+What is the difference between
+microprocessor and microcontroller?
+      </pre>
+
+      <div class="material-box">
+        <h4>Material</h4>
+        <ul>
+          <li>C Interview Questions</li>
+          <li>Pointer Questions</li>
+          <li>Embedded MCQs</li>
+          <li>Memory Questions</li>
+        </ul>
+
+        <a href="pdfs/interview.pdf" class="download-btn">Open PDF Notes</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="section-title">
+    <h2>C Programming Roadmap</h2>
+    <p>Step-by-step learning sequence</p>
+  </div>
+
+  <div class="roadmap">
+
+    <ul>
+
+      <li>Basics of C</li>
+      <li>Variables and Data Types</li>
+      <li>Operators</li>
+      <li>Conditional Statements</li>
+      <li>Loops</li>
+      <li>Functions</li>
+      <li>Arrays and Strings</li>
+      <li>Pointers</li>
+      <li>Structures and Unions</li>
+      <li>Bitwise Operators</li>
+      <li>Dynamic Memory Allocation</li>
+      <li>File Handling</li>
+      <li>Embedded C Concepts</li>
+      <li>Interview Preparation</li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <p>
+    © 2026 EmbeddedMaster | C Programming Learning Platform
+  </p>
+
+</footer>
+
+</body>
+</html>

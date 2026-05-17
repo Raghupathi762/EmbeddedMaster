@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embedded Master | Embedded Systems Learning Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0b0f19;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 15, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00d4ff;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #00d4ff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 8% 50px;
+      background: linear-gradient(to bottom right, #0b0f19, #111827);
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: #00d4ff;
+    }
+
+    .hero-content p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 18px;
+      color: #cfcfcf;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #00d4ff;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      background: white;
+    }
+
+    .btn-secondary {
+      border: 2px solid #00d4ff;
+      color: #00d4ff;
+    }
+
+    .btn-secondary:hover {
+      background: #00d4ff;
+      color: black;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #cfcfcf;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #131c2f;
+      padding: 30px;
+      border-radius: 18px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00d4ff;
+    }
+
+    .topic-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #00d4ff;
+      color: black;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .topic-btn:hover {
+      background: white;
+    }
+
+    .topic-section {
+      background: #0f172a;
+    }
+
+    pre {
+      background: #020617;
+      padding: 15px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      color: #00ff99;
+    }
+
+    .card h3 {
+      color: #00d4ff;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: #131c2f;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+    }
+
+    .project-image {
+      height: 200px;
+      background: linear-gradient(135deg, #00d4ff, #005eff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      color: #00d4ff;
+      margin-bottom: 15px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .skill {
+      background: #131c2f;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+      background: #131c2f;
+      padding: 40px;
+      border-radius: 20px;
+    }
+
+    .contact-box input,
+    .contact-box textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      background: #0b0f19;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .contact-box button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #00d4ff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #cfcfcf;
+    }
+
+    @media(max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 40px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">Embedded<span>Master</span></div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#topics">Topics</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Learn <span>Embedded Systems</span><br>From Beginner to Advanced</h1>
+
+    <p>
+      Learn C Programming, Embedded C, Linux, RTOS, STM32, ESP32,
+      ARM Cortex, Device Drivers, Embedded Linux, CAN, UART,
+      SPI, I2C, GPIO, Interrupts, and Real-Time Embedded Projects.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">Explore Projects</a>
+      <a href="#topics" class="btn btn-secondary">Start Learning</a>
+    </div>
+  </div>
+</section>
+
+<section id="topics">
+  <div class="section-title">
+    <h2>Learning Topics</h2>
+    <p>Industry-focused embedded systems learning content</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>C Programming</h3>
+      <p>
+        Variables, pointers, arrays, structures, memory management,
+        bitwise operators, file handling, and embedded-focused C programming.
+      </p>
+
+      <a href="cprogramming.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Embedded C</h3>
+      <p>
+        GPIO, UART, SPI, I2C, interrupts, timers,
+        memory mapping, and register-level programming.
+      </p>
+
+      <a href="embeddedc.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Linux</h3>
+      <p>
+        Linux commands, shell scripting, embedded Linux,
+        device drivers, and kernel fundamentals.
+      </p>
+
+      <a href="linux.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>RTOS</h3>
+      <p>
+        Tasks, semaphores, queues, scheduling,
+        mutexes, and FreeRTOS practical concepts.
+      </p>
+
+      <a href="rtos.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Microprocessors</h3>
+      <p>
+        8085, 8086, ARM architecture,
+        addressing modes, and instruction sets.
+      </p>
+
+      <a href="microprocessors.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Projects</h3>
+      <p>
+        Real-time embedded projects using STM32,
+        ESP32, sensors, communication, and IoT.
+      </p>
+
+      <a href="projects.html">
+        <button class="topic-btn">
+          Open Page
+        </button>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="cprogramming" class="topic-section">
+  <div class="section-title">
+    <h2>C Programming Topics</h2>
+    <p>Learn concepts with explanations and problems</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Pointers</h3>
+      <p>
+        Pointers store memory addresses. They are used for dynamic memory,
+        arrays, structures, and embedded register access.
+      </p>
+
+      <pre>
+int x = 10;
+int *p = &x;
+printf("%d", *p);
+      </pre>
+
+      <p><b>Practice Problem:</b> Swap two numbers using pointers.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bitwise Operators</h3>
+      <p>
+        Bitwise operators are heavily used in embedded systems for
+        register configuration and GPIO control.
+      </p>
+
+      <pre>
+a = a | (1 << 3);
+      </pre>
+
+      <p><b>Practice Problem:</b> Set, clear, and toggle bit 5.</p>
+    </div>
+
+    <div class="card">
+      <h3>Structures</h3>
+      <p>
+        Structures are used to group multiple variables together.
+        Widely used in drivers and hardware abstraction layers.
+      </p>
+
+      <pre>
+struct Student {
+   int id;
+   char name[20];
+};
+      </pre>
+
+      <p><b>Practice Problem:</b> Create structure for employee database.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title">
+    <h2>Featured Projects</h2>
+    <p>Real-world embedded engineering projects</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-image">STM32</div>
+      <div class="project-content">
+        <h3>Smart Ambulance Priority System</h3>
+        <p>
+          Intelligent traffic management system using STM32,
+          LoRa, GPS, and IoT communication.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">ESP32</div>
+      <div class="project-content">
+        <h3>Smart Medicine Dispenser</h3>
+        <p>
+          ESP32-based IoT medicine dispenser with cloud monitoring,
+          alerts, and overdose detection.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image">RTOS</div>
+      <div class="project-content">
+        <h3>RTOS Task Scheduler</h3>
+        <p>
+          FreeRTOS-based multitasking project using queues,
+          semaphores, and inter-task communication.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-title">
+    <h2>Technologies</h2>
+    <p>Core embedded engineering technologies</p>
+  </div>
+
+  <div class="skills">
+    <div class="skill">C Programming</div>
+    <div class="skill">Embedded C</div>
+    <div class="skill">Linux</div>
+    <div class="skill">RTOS</div>
+    <div class="skill">STM32</div>
+    <div class="skill">ESP32</div>
+    <div class="skill">ARM Cortex</div>
+    <div class="skill">UART</div>
+    <div class="skill">SPI</div>
+    <div class="skill">I2C</div>
+    <div class="skill">CAN</div>
+    <div class="skill">GPIO</div>
+    <div class="skill">Device Drivers</div>
+    <div class="skill">Embedded Linux</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>Contact</h2>
+    <p>Connect for projects, collaborations, and learning</p>
+  </div>
+
+  <div class="contact-box">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="6" placeholder="Your Message"></textarea>
+
+    <button>Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <p>
+    © 2026 EmbeddedMaster | Designed for Embedded Engineers
+  </p>
+</footer>
+
+<script>
+  function openTopic(id) {
+    document.getElementById(id).scrollIntoView({
+      behavior: 'smooth'
+    });
+  }
+
+
+  console.log("EmbeddedMaster Website Loaded Successfully");
+</script>
+
+</body>
+</html>
